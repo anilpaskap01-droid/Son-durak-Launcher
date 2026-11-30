@@ -61,7 +61,8 @@
   .logo { margin: 0; font-family: Consolas, "Courier New", monospace; font-weight: 800; font-size: 52px; letter-spacing: .2em; color: var(--amber); text-shadow: 0 0 26px rgba(255,176,32,.5); }
   .sub { margin: 2px 0 12px; color: #c9d1d8; letter-spacing: .06em; }
   .tags span { display: inline-block; font-size: 11px; padding: 3px 9px; margin-right: 6px; border-radius: 3px; background: rgba(103,193,245,.16); color: var(--blue); }
-  /* 200 players celebration (Y200_FROM..Y200_TO): a badge on the hero + a short confetti burst (finite: no animation keeps running).
+  /* players celebrations (200: Y200_FROM..Y200_TO, 380: Y380_FROM..Y380_TO): a badge on the hero + a short confetti burst
+     (finite: no animation keeps running). One badge for both (celeb()): it shows the 380 one where the windows overlap.
      Own "y200-" prefix: short launcher.html class names collide (.dl, .ach, .st happened) */
   .y200-tag, .y200-fx { display: none; }
   .hero.y200-live .y200-tag { display: flex; }
@@ -476,9 +477,13 @@
         underground: ['Yeraltı', "Gece Metrosu'nda Son Durak'a ulaş."], both_lines: ['İki Hat', "İki hatta da Son Durak'a ulaş."], dark_tunnel: ['Karanlık Tünel', "Metroda hiç hata yapmadan Son Durak'a ulaş."],
         tunnel_rat: ['Tünel Faresi', 'Metroda 25 anomali bul.'], questor: ['Görev Adamı', '10 günlük görev tamamla.'], loyal: ['Sadık Yolcu', '7 farklı günde oyna.'], veteran: ['Kıdemli Yolcu', "Seviye 10'a ulaş."],
         first_200: ['İlk 200 Yolcu', '200 yolcu kutlamasında (23 Kasım – 7 Aralık) bir sefere çık.'],
+        first_380: ['İlk 380 Yolcu', '380 yolcu kutlamasında (30 Kasım – 14 Aralık) bir sefere çık.'],
+        daily_first: ['Günün Yolcusu', "Bir Günlük Sefer'i bitir."], daily_week: ['Her Gün Bir Sefer', "Günlük Sefer'i 7 farklı günde bitir."],
+        rain_rider: ['Yağmur Yolcusu', "Yağmurlu bir seferde Son Durak'a ulaş."],
       },
-      // 200 players celebration badge on the hero: [text after "200", tooltip]
+      // players celebration badges on the hero: [text after the number, tooltip]
       y200: ['YOLCU · TEŞEKKÜRLER!', 'Son Vagon Studios 200 yolcuya ulaştı. Bizimle yolculuk ettiğin için teşekkürler! 7 Aralık\'a kadar bir sefere çık, "İlk 200 Yolcu" başarımı senin olsun.'],
+      y380: ['YOLCU · TEŞEKKÜRLER!', 'Son Vagon Studios 380 yolcuya ulaştı. Bizimle yolculuk ettiğin için teşekkürler! 14 Aralık\'a kadar bir sefere çık, "İlk 380 Yolcu" başarımı senin olsun.'],
       // line picker, settings, daily quests
       lLine: 'HAT', lines: { tram: 'Gece Tramvayı', metro: 'Gece Metrosu' }, subFor: { tram: 'T9 Gece Hattı · Anomali Avı', metro: 'M2 Gece Metrosu · Anomali Avı' },
       opts: 'Ayarlar', optsTitle: 'LAUNCHER AYARLARI', close: 'Kapat', repairBtn: 'Onar', folderBtn: 'Klasörü aç',
@@ -495,6 +500,7 @@
         find: ['Anomali Avı', '{n} anomali bul.'], right: ['Doğru Yolda', '{n} doğru karar ver.'], talk: ['Muhabbet', 'Yolcularla {n} kez konuş.'],
         metro5: ['Tünel Turu', "Gece Metrosu'nda {n}. tura ulaş."], tram5: ['Şehir Turu', "Gece Tramvayı'nda {n}. tura ulaş."], finish: ['Son Durak', "Son Durak'a ulaş."],
         coop: ['Yol Arkadaşı', 'Bir arkadaşınla sefere çık.'], streak: ['Seri', 'Arka arkaya {n} doğru karar ver.'], metroFind: ['Yeraltı Gözü', 'Metroda {n} anomali bul.'],
+        daily: ['Günlük Sefer', "Günlük Sefer'i bitir."],
       },
       sQuests: 'GÖREV', sMetro: 'METRO ZAFER',
       errors: { 'repo-not-found': 'Güncelleme sunucusuna ulaşılamadı.', 'auth': 'Güncelleme sunucusuna bağlanılamadı. Launcher\'ın en yeni sürümünü kur.', 'rate-limit': 'Sunucu şu an meşgul, biraz sonra tekrar dene.', 'launcher-update': 'Launcher güncellenemedi, bu sürümle devam ediliyor.', other: 'Güncelleme alınamadı, biraz sonra tekrar dene.' },
@@ -554,8 +560,12 @@
         underground: ['Underground', 'Reach the Last Stop on the Night Metro.'], both_lines: ['Two Lines', 'Reach the Last Stop on both lines.'], dark_tunnel: ['Dark Tunnel', 'Reach the Last Stop on the metro without a mistake.'],
         tunnel_rat: ['Tunnel Rat', 'Find 25 anomalies on the metro.'], questor: ['Quest Taker', 'Complete 10 daily quests.'], loyal: ['Loyal Rider', 'Play on 7 different days.'], veteran: ['Veteran', 'Reach level 10.'],
         first_200: ['First 200 Players', 'Ride during the 200 players celebration (23 Nov – 7 Dec).'],
+        first_380: ['First 380 Players', 'Ride during the 380 players celebration (30 Nov – 14 Dec).'],
+        daily_first: ['Rider of the Day', 'Finish a Daily Ride.'], daily_week: ['A Ride Every Day', 'Finish the Daily Ride on 7 different days.'],
+        rain_rider: ['Rain Rider', 'Reach the Last Stop on a rainy ride.'],
       },
       y200: ['PLAYERS · THANK YOU!', 'Son Vagon Studios reached 200 players. Thank you for riding with us! Take a ride by 7 December to earn the "First 200 Players" achievement.'],
+      y380: ['PLAYERS · THANK YOU!', 'Son Vagon Studios reached 380 players. Thank you for riding with us! Take a ride by 14 December to earn the "First 380 Players" achievement.'],
       lLine: 'LINE', lines: { tram: 'Night Tram', metro: 'Night Metro' }, subFor: { tram: 'T9 Night Line · Anomaly Hunt', metro: 'M2 Night Metro · Anomaly Hunt' },
       opts: 'Settings', optsTitle: 'LAUNCHER SETTINGS', close: 'Close', repairBtn: 'Repair', folderBtn: 'Open folder',
       oAuto: ['Automatic updates', 'The launcher downloads new versions by itself; PLAY always starts the newest one.'],
@@ -571,6 +581,7 @@
         find: ['Anomaly Hunt', 'Find {n} anomalies.'], right: ['On Track', 'Make {n} right calls.'], talk: ['Small Talk', 'Talk to passengers {n} times.'],
         metro5: ['Tunnel Tour', 'Reach round {n} on the Night Metro.'], tram5: ['City Tour', 'Reach round {n} on the Night Tram.'], finish: ['Last Stop', 'Reach the Last Stop.'],
         coop: ['Travel Buddy', 'Ride with a friend.'], streak: ['Streak', 'Make {n} right calls in a row.'], metroFind: ['Underground Eye', 'Find {n} anomalies on the metro.'],
+        daily: ['Daily Ride', 'Finish the daily ride.'],
       },
       sQuests: 'QUESTS', sMetro: 'METRO WINS',
       errors: { 'repo-not-found': 'Could not reach the update server.', 'auth': 'Could not connect to the update server. Please install the latest launcher.', 'rate-limit': 'The server is busy, try again in a bit.', 'launcher-update': 'The launcher could not update itself; continuing with this version.', other: 'Could not get the update, try again in a bit.' },
@@ -629,20 +640,26 @@
   const fit = () => { const k = Math.min(innerWidth / 1200, innerHeight / 700); document.documentElement.style.zoom = Math.abs(k - 1) < 0.01 ? '' : String(k); };
   addEventListener('resize', fit); fit();
 
-  // ---- 200 players celebration: Son Vagon Studios reached 200 players. From 23 Nov to 7 Dec 2026 (both days, this
-  // computer's date) the hero shows a "200 YOLCU · TEŞEKKÜRLER!" badge with a confetti burst, and a ride started
-  // in that window earns the "first_200" achievement (onStat 'start'). After it, the badge is gone and the
-  // achievement shows only to those who have it (LIMITED).
+  // ---- players celebrations: Son Vagon Studios reached 200 players, then 380. From 23 Nov to 7 Dec 2026 (200) and
+  // from 30 Nov to 14 Dec 2026 (380; both days, this computer's date) the hero shows a "200 / 380 YOLCU ·
+  // TEŞEKKÜRLER!" badge with a confetti burst (only the 380 one where the windows overlap), and a ride started in a
+  // window earns its "first_200" / "first_380" achievement (onStat 'start'). After a window its achievement shows
+  // only to those who have it (LIMITED).
   const Y200_FROM = 20261123, Y200_TO = 20261207;
+  const Y380_FROM = 20261130, Y380_TO = 20261214;
   const ymd = (d = new Date()) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   const y200On = () => { const k = ymd(); return k >= Y200_FROM && k <= Y200_TO; };
   const y200Over = () => ymd() > Y200_TO;
+  const y380On = () => { const k = ymd(); return k >= Y380_FROM && k <= Y380_TO; };
+  const y380Over = () => ymd() > Y380_TO;
+  // the celebration the badge shows today: [players, emoji, [text after the number, tooltip]] (null: none)
+  const celeb = () => (y380On() ? [380, '🎊', L.y380] : y200On() ? [200, '🎉', L.y200] : null);
   const Y200_COLORS = ['#ffb020', '#ffd36b', '#67c1f5', '#8bd34b', '#ff7aa8', '#eef2f5'];
-  let y200Was = null; // the window's state at the last check (null: not checked yet)
+  let celebWas = null; // [the badge's number (0: none), the windows' "over" state] at the last check (null: not checked yet)
   // ~20 pieces fall twice over the hero, then stop (on open, when the game closes, on a click on the badge)
-  function y200Burst() {
+  function celebBurst() {
     const fx = $('y200Fx');
-    if (!y200On()) { fx.innerHTML = ''; return; }
+    if (!celeb()) { fx.innerHTML = ''; return; }
     let h = '';
     for (let i = 0; i < 22; i++) {
       const w = 5 + Math.floor(Math.random() * 4), x = (i + Math.random()) / 22 * 100;
@@ -652,20 +669,20 @@
     }
     fx.innerHTML = h;
   }
-  function renderY200() {
-    const on = y200On();
-    $('hero').classList.toggle('y200-live', on);
-    if (on) {
-      const tag = $('y200Tag');
-      tag.innerHTML = `<span class="y200-pop">🎉</span><span class="y200-num">200</span><span>${esc(L.y200[0])}</span>`;
-      tag.title = L.y200[1]; tag.setAttribute('aria-label', '200 ' + L.y200[0]);
+  function renderCeleb() {
+    const c = celeb(), n = c ? c[0] : 0, over = `${y200Over()}|${y380Over()}`;
+    $('hero').classList.toggle('y200-live', !!c);
+    if (c) {
+      const [, pop, txt] = c, tag = $('y200Tag');
+      tag.innerHTML = `<span class="y200-pop">${pop}</span><span class="y200-num">${n}</span><span>${esc(txt[0])}</span>`;
+      tag.title = txt[1]; tag.setAttribute('aria-label', n + ' ' + txt[0]);
     }
-    if (on && y200Was !== true) y200Burst(); else if (!on) $('y200Fx').innerHTML = '';
-    if (y200Was !== null && on !== y200Was && tab === 'ach') renderTab(); // (the achievement list changes with the window)
-    y200Was = on;
+    if (c && (!celebWas || celebWas[0] !== n)) celebBurst(); else if (!c) $('y200Fx').innerHTML = '';
+    if (celebWas && celebWas[1] !== over && tab === 'ach') renderTab(); // (the achievement list changes when a window ends)
+    celebWas = [n, over];
   }
-  $('y200Tag').addEventListener('click', y200Burst);
-  setInterval(renderY200, 60000); // (the launcher stays open for days: the window starts / ends at midnight)
+  $('y200Tag').addEventListener('click', celebBurst);
+  setInterval(renderCeleb, 60000); // (the launcher stays open for days: the windows start / end at midnight)
 
   const ICON = {
     play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -704,7 +721,7 @@
     $('sub').textContent = sd ? L.subFor[OPT.map] || L.sub : L.fSub;
     $('tags').innerHTML = (sd ? L.tags : L.fTags).map((t) => `<span>${esc(t)}</span>`).join('');
     renderLines();
-    renderY200();
+    renderCeleb();
   }
   // the library cards: each game with its state (installed, update, coming soon, running …)
   function renderGameBar() {
@@ -919,11 +936,12 @@
     // (tramWins: every win before the metro existed was on the tram)
     if (!Number.isFinite(s.tramWins)) s.tramWins = Number.isFinite(s.wins) ? s.wins : 0;
     for (const k of ['runs', 'wins', 'coopRuns', 'coopWins', 'bestTime', 'perfect', 'decisions', 'correct', 'wrong', 'falseAlarms', 'misses', 'streak', 'bestStreak', 'maxRound', 'talks', 'maxPlayers', 'nearMiss',
-      'slaps', 'slapped', 'metroWins', 'metroPerfect', 'metroFinds', 'questsDone', 'questXp'])
+      'slaps', 'slapped', 'metroWins', 'metroPerfect', 'metroFinds', 'questsDone', 'questXp', 'dailyWins', 'rainWins'])
       s[k] = Number.isFinite(s[k]) ? s[k] : 0;
     if (!s.days || typeof s.days !== 'object') s.days = {};
     if (!s.q || typeof s.q !== 'object') s.q = {};
-    for (const k of ['found', 'foundAt', 'ach']) if (!s[k] || typeof s[k] !== 'object') s[k] = {};
+    // dailies: the Günlük Sefer days you finished ('YYYY-MM-DD' → how many times)
+    for (const k of ['found', 'foundAt', 'ach', 'dailies']) if (!s[k] || typeof s[k] !== 'object') s[k] = {};
     if (!Array.isArray(s.recent)) s.recent = [];
     if (!Number.isFinite(s.colSeen)) s.colSeen = Date.now(); // when the collection tab was last left
     return s;
@@ -949,14 +967,24 @@
   // (a cheat posting made-up rides, wins, finds, chats) is not counted. A ride the game's own anti-cheat
   // caught comes as { e: 'flag' } and the game reports nothing more of it.
   const ROUND_MIN_MS = 3000; // the shortest round: the fade (2.2 s) and the walk from the start to a door
-  let gate = null, lastTalk = 0; // gate: the ride as the reports tell it { at, round, ok }
+  let gate = null, lastTalk = 0; // gate: the ride as the reports tell it { at, round, ok, daily, wx }
+  // Günlük Sefer (game 1.14.0): the day's car as 'YYYY-MM-DD'. Only a real date at most a day away from this
+  // computer's date counts (the game may use another time zone's day); anything else is not a daily ride.
+  function dailyOf(v) {
+    const m = typeof v === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) return null;
+    const t = Date.UTC(+m[1], +m[2] - 1, +m[3]), d = new Date(t), now = new Date();
+    if (d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null; // (no 2026-02-30)
+    return Math.abs(t - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) <= 864e5 ? v : null;
+  }
+  const wxOf = (v) => (v === 'clear' || v === 'rain' || v === 'fog' ? v : null); // the ride's weather (game 1.13.0+)
   function statPlausible(ev) {
     const now = Date.now();
     switch (ev.e) {
       case 'flag': if (gate) gate.ok = false; S.flags = (S.flags | 0) + 1; saveS(); return false;
       case 'start':
         if (gate && now - gate.began < ROUND_MIN_MS) return false; // (rides do not start every few milliseconds)
-        gate = { at: now, began: now, round: Math.max(1, Math.min(10, ev.round | 0 || 1)), ok: true };
+        gate = { at: now, began: now, round: Math.max(1, Math.min(10, ev.round | 0 || 1)), ok: true, daily: dailyOf(ev.daily), wx: wxOf(ev.wx) };
         return true;
       case 'round': {
         if (!gate || !gate.ok) return false;
@@ -970,6 +998,11 @@
       case 'end': {
         const ok = !!gate && gate.ok && gate.round === 10 && now - gate.at >= ROUND_MIN_MS && (ev.time | 0) >= ROUND_MIN_MS * 9
           && (!ev.anomaly || !CAT.length || CAT.some((a) => a.id === ev.anomaly));
+        // daily car and weather: what the ride's start said (an end alone cannot make a ride daily or rainy);
+        // a mismatch only drops that field, the win still counts
+        const daily = dailyOf(ev.daily), wx = wxOf(ev.wx);
+        ev.daily = ok && daily && daily === gate.daily ? daily : null;
+        ev.wx = ok && wx && wx === gate.wx ? wx : null;
         gate = null;
         return ok;
       }
@@ -988,6 +1021,7 @@
         S.runs++; if (players > 1) S.coopRuns++;
         if (new Date().getHours() < 5) S.nightOwl = true;
         if (y200On() && !S.y200) S.y200 = Date.now(); // a ride in the 200 players celebration ("first_200")
+        if (y380On() && !S.y380) S.y380 = Date.now(); // ... and in the 380 one ("first_380")
         ride ={ ts: Date.now(), top: ev.round | 0 || 1, players, mistakes: 0, map: ev.map === 'metro' ? 'metro' : 'tram' };
         S.days[dayKey()] = 1;
         if (players > 1) questAdd('coop', 1);
@@ -1023,6 +1057,8 @@
         endRide(true, { time, mistakes, players: Math.max(players, ride ? ride.players : 1) });
         questAdd('right', 1); questMax('streak', S.streak); questAdd('finish', 1); if (ev.anomaly) questAdd('find', 1);
         questMax(ev.map === 'metro' ? 'metro5' : 'tram5', 10);
+        if (ev.wx === 'rain') S.rainWins++; // (ev.daily / ev.wx: checked against the ride's start by statPlausible)
+        if (ev.daily) { S.dailyWins++; S.dailies[ev.daily] = (S.dailies[ev.daily] | 0) + 1; questAdd('daily', 1); }
         break;
       }
       case 'talk': S.talks++; questAdd('talk', 1); break;
@@ -1044,7 +1080,8 @@
   // ---- achievements: [id, icon, () => [value, needed]]; checked whenever stats, play time or friends change
   const foundInGame = () => CAT.filter((a) => S.found[a.id]).length;
   const ACH = [
-    // 1.9.7: the 200 players celebration (first in the list while it can be earned)
+    // 1.9.8 / 1.9.7: the 380 and 200 players celebrations (first in the list while they can be earned)
+    ['first_380', '🎊', () => [S.y380 ? 1 : 0, 1]],
     ['first_200', '🎉', () => [S.y200 ? 1 : 0, 1]],
     ['first_ride', '🚋', () => [S.runs, 1]], ['first_find', '👁️', () => [uniqueFound(), 1]], ['halfway', '🚏', () => [S.maxRound, 5]],
     ['last_stop', '🏁', () => [S.wins, 1]], ['flawless', '✨', () => [S.perfect, 1]], ['express', '⚡', () => [S.bestTime && S.bestTime <= 300000 ? 1 : 0, 1]],
@@ -1058,11 +1095,14 @@
     ['underground', '🚇', () => [S.metroWins, 1]], ['both_lines', '🗺️', () => [(S.metroWins > 0 ? 1 : 0) + (S.tramWins > 0 ? 1 : 0), 2]], ['dark_tunnel', '🌑', () => [S.metroPerfect, 1]],
     ['tunnel_rat', '🐀', () => [S.metroFinds, 25]], ['questor', '📅', () => [S.questsDone, 10]], ['loyal', '🔥', () => [Object.keys(S.days).length, 7]],
     ['veteran', '⭐', () => [levelOf(xpOf(S)).n, 10]],
+    // 1.9.8: the Günlük Sefer (daily ride, game 1.14.0) and rain
+    ['daily_first', '📆', () => [Object.keys(S.dailies).length, 1]], ['daily_week', '🗓️', () => [Object.keys(S.dailies).length, 7]],
+    ['rain_rider', '🌧️', () => [S.rainWins, 1]],
   ];
   // achievements that can no longer be earned (game 1.9.0 removed slapping): shown only to those who have them
   const RETIRED = new Set(['first_slap', 'slapper', 'slapped']);
   // time-limited achievements (id → can it still be earned?): once their time is over, shown only to those who have them
-  const LIMITED = { first_200: () => !y200Over() };
+  const LIMITED = { first_200: () => !y200Over(), first_380: () => !y380Over() };
   const shownAch = () => ACH.filter(([id]) => (!RETIRED.has(id) && (!LIMITED[id] || LIMITED[id]())) || S.ach[id]);
   // before the host's first state (play time, the anomaly list) unlocks are silent: what was already
   // true before this launcher version should not pop up as a burst of notifications
@@ -1235,8 +1275,8 @@
   const filt = (t) => (OPT.chatFilter ? cleanText(t) : String(t));
 
   // ---- daily quests: 3 a day (picked from the date + your friend code), +100 XP each
-  // (game 1.9.0 removed slapping: its quest is gone)
-  const QUESTS = { find: [3, '🔍'], right: [10, '✅'], talk: [3, '💬'], metro5: [5, '🚇'], tram5: [5, '🚋'], finish: [1, '🏁'], coop: [1, '🤝'], streak: [6, '🎯'], metroFind: [2, '🐀'] };
+  // (game 1.9.0 removed slapping: its quest is gone; 1.9.8 adds the Günlük Sefer of game 1.14.0)
+  const QUESTS = { find: [3, '🔍'], right: [10, '✅'], talk: [3, '💬'], metro5: [5, '🚇'], tram5: [5, '🚋'], finish: [1, '🏁'], coop: [1, '🤝'], streak: [6, '🎯'], metroFind: [2, '🐀'], daily: [1, '📆'] };
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   // every quest in the order the date + your friend code shuffle them
   function questOrder(day) {
@@ -2133,7 +2173,7 @@
     else if (m.type === 'game-state') {
       const gid = m.game || 'sondurak';
       running = m.open ? gid : running === gid ? null : running;
-      if (!m.open) y200Burst(); // (back from the game: a little confetti while the celebration is on)
+      if (!m.open) celebBurst(); // (back from the game: a little confetti while a celebration is on)
       // gameOpen: Son Durak's window (friends see "in game", invites, rides)
       if (gid === 'sondurak') {
         gameOpen = !!m.open;
